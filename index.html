@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>강한솔 · Database Engineer 포트폴리오</title>
+<meta property="og:title" content="강한솔 · Database Engineer 포트폴리오">
+<meta property="og:description" content="Azure 3-tier 고가용성·장애복구 검증, ArkBlock, 알아서(AI-Raseo) 프로젝트를 정리한 포트폴리오입니다.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/az-tier.jpg">
+<meta name="claude:search" content="데이터베이스 엔지니어 지망생의 개인 포트폴리오 웹사이트입니다. 소개, 일하는 방식, 기술, 대표 프로젝트 3개와 경험·교육 타임라인을 담았고, 프로젝트 카드를 누르면 목차가 있는 상세 페이지로 바뀝니다. 밝은 배경에 청록 포인트를 쓴 미니멀한 개발자 포트폴리오 사이트입니다.">
+<meta name="description" content="고객 곁의 기술 동반자, 데이터베이스 엔지니어 지망생 강한솔의 포트폴리오">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="#home"><i>H</i>kang hansol</a>
+  <nav class="nav">
+    <a href="#about">About</a><a href="#how">Principles</a><a href="#skills">Skills</a>
+    <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    <a class="btn dark sm" href="mailto:ganghansol5@gmail.com">연락하기 ✉</a>
+  </nav>
+</div></header>
+
+<main id="home">
+<!-- HERO -->
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="who"><div class="ava">한솔</div><b>강한솔</b><span>Database Engineer 지망</span><span class="dot"></span><span>우송대학교 4학년</span></div>
+    <h1 class="big">고객의 <span class="mk">첫 만남</span>부터<br><span class="mk">성장의 순간</span>까지,<br>데이터를 지키는 동반자</h1>
+    <p class="lede">Azure 위에 Web–WAS–DB 3계층을 직접 구축하고, 쓰기 부하 중 강제 장애 조치(RTO 38.3초)와 삭제된 데이터의 PITR 복원(10/10건)까지 검증했습니다. 먼저 듣고 먼저 다가가는 자세로, 서비스가 커지는 모든 순간 데이터가 멈추지 않게 하겠습니다.</p>
+    <div class="cta">
+      <a class="btn dark" href="#projects">프로젝트 보기 →</a>
+      <a class="btn" href="#experience">경험·교육</a>
+      <a class="btn" href="mailto:ganghansol5@gmail.com" aria-label="이메일">✉</a>
+    </div>
+  </div>
+  <div class="dg" aria-label="대표 프로젝트 아키텍처 요약">
+    <div class="dg-top"><div class="dots"><i></i><i></i><i></i></div><b>Pet Clinic · Azure 3-tier</b><span>WAS + DB 담당</span></div>
+    <div class="tiers">
+      <div class="tier"><span>WEB</span>
+        <div class="nd">App Gateway<small>HTTPS 진입점</small></div>
+        <div class="nd">Web VMSS<small>2 → 10대 확장</small></div></div>
+      <div class="arr">→</div>
+      <div class="tier"><span>WAS</span>
+        <div class="nd">Internal LB<small>:8080 분산</small></div>
+        <div class="nd">WAS VMSS<small>Tomcat · 커넥션 풀</small></div></div>
+      <div class="arr">→</div>
+      <div class="tier"><span>DB · MySQL</span>
+        <div class="dbpair"><div class="nd db">Primary<small>Zone 1 · :3306</small></div><div class="nd db sb">Standby<small>Zone 2</small></div></div>
+        <div class="sync">⇄ 동기 복제 · Zone-redundant HA</div>
+        <div class="nd">PITR 백업<small>특정 시점 복원</small></div>
+        <div class="nd">Key Vault<small>DB Secret 보관</small></div></div>
+    </div>
+    <div class="dg-bot"><span>강제 장애 조치 실측 <em>RTO 38.3초</em></span><span>DROP TABLE → PITR <em>10/10건 복원</em></span></div>
+  </div>
+</div></section>
+
+<!-- ABOUT -->
+<section class="sec alt" id="about"><div class="wrap">
+  <div class="eyebrow">About me</div>
+  <h2 class="h">원칙을 실천하는 사람, 강한솔</h2>
+  <div class="about">
+    <div class="txt">
+      <p>제 원칙은 <b>“처음 만났을 때, 내가 먼저 손을 내밀어라”</b>입니다. 3개월 AI 팀 프로젝트에서 감정싸움으로 끊긴 팀의 소통을 먼저 다가가 다시 이었고, 끝까지 서비스를 완성했습니다.</p>
+      <p>화면을 만들며 데이터가 오가는 길을 따라가다 보니 관심이 서버와 데이터베이스로 넓어졌습니다. 멀티클라우드 부트캠프에서 4대 클라우드를 실습하며, 모든 데이터가 모이는 DB에 가장 큰 흥미를 느껴 <b>데이터베이스 엔지니어</b>로 방향을 정했습니다.</p>
+      <p>Azure 3-tier 프로젝트에서는 WAS와 DB를 맡아 고가용성·백업·복구를 직접 증명했습니다. 이제 DB를 사용하는 사내 개발팀과 최종 사용자 곁에서, 문제가 커지기 전에 먼저 점검하고 공유하는 엔지니어가 되고자 합니다.</p>
+    </div>
+    <div class="info">
+      <div class="top"><small>CONNECTED ENGINEER</small><b>고객 곁의 기술 동반자</b><p>고객과 기술을 잇는 데이터베이스 엔지니어</p></div>
+      <dl>
+        <div><dt>학교</dt><dd>우송대학교 4학년</dd></div>
+        <div><dt>전공</dt><dd>IT융합학부 컴퓨터정보·보안전공</dd></div>
+        <div><dt>희망 직무</dt><dd>데이터베이스 엔지니어</dd></div>
+        <div><dt>희망 기업</dt><dd>네이버클라우드 데이터센터</dd></div>
+        <div><dt>자격 · 수상</dt><dd>AZ-900 · 빅데이터 경진대회 우수상</dd></div>
+        <div><dt>연락처</dt><dd>ganghansol5@gmail.com</dd></div>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<!-- PRINCIPLES -->
+<section class="sec" id="how"><div class="wrap">
+  <div class="eyebrow">How I work</div>
+  <h2 class="h">고객 곁에서 일하는 네 가지 방식</h2>
+  <p class="sec-sub">DB의 고객은 DB를 쓰는 사내 개발·서비스 팀, 그리고 서비스를 이용하는 최종 사용자라고 생각합니다.</p>
+  <div class="grid4">
+    <div class="card"><div class="n">01</div><h3>먼저 듣는다</h3><p>DB 사용자의 요구와 불편을 먼저 확인하고, SQL로 데이터를 직접 들여다봅니다.</p><div class="tags"><span class="tag t">SQL</span><span class="tag">PROCESSLIST</span></div></div>
+    <div class="card"><div class="n">02</div><h3>먼저 다가간다</h3><p>문제가 커지기 전에 먼저 점검하고 공유합니다. 장애는 직접 재현해 복구를 증명합니다.</p><div class="tags"><span class="tag t">장애 조치</span><span class="tag">PITR</span></div></div>
+    <div class="card"><div class="n">03</div><h3>데이터를 지킨다</h3><p>비밀번호는 Key Vault에, 포트는 필요한 곳에만. 화면과 DB가 어긋나지 않게 정합성을 챙깁니다.</p><div class="tags"><span class="tag t">Key Vault</span><span class="tag">정합성</span></div></div>
+    <div class="card"><div class="n">04</div><h3>함께 성장한다</h3><p>데이터와 서비스가 커지는 동안 DB를 안정적으로 함께 키우는 파트너가 되겠습니다.</p><div class="tags"><span class="tag t">3-Tier</span><span class="tag">클라우드</span></div></div>
+  </div>
+</div></section>
+
+<!-- SKILLS -->
+<section class="sec alt" id="skills"><div class="wrap">
+  <div class="eyebrow">Core skills</div>
+  <h2 class="h">주로 다루는 기술</h2>
+  <div class="skills">
+    <div class="card"><h3><i></i>Database</h3><p class="lv">HA 구성 · 백업/복구 · 검증</p><div class="tags">
+      <span class="tag t">MySQL</span><span class="tag t">SQL</span><span class="tag">Azure MySQL Flexible</span><span class="tag">Zone-redundant HA</span><span class="tag">PITR</span><span class="tag">PostgreSQL</span><span class="tag">pgvector</span><span class="tag">SQLite</span><span class="tag">ERD 설계</span></div></div>
+    <div class="card"><h3><i></i>Cloud · Infra</h3><p class="lv">Azure 중심 · 4대 클라우드 실습</p><div class="tags">
+      <span class="tag t">Azure</span><span class="tag">VMSS</span><span class="tag">App Gateway · LB</span><span class="tag">Key Vault</span><span class="tag">Bastion · NSG</span><span class="tag">Azure Monitor</span><span class="tag">Grafana</span><span class="tag">AWS · GCP · NCP</span><span class="tag">Linux</span></div></div>
+    <div class="card"><h3><i></i>Backend · Web</h3><p class="lv">클라이언트–서버–DB 연동</p><div class="tags">
+      <span class="tag t">Python</span><span class="tag">FastAPI</span><span class="tag">JWT</span><span class="tag">WebSocket</span><span class="tag">Kafka</span><span class="tag">MQTT</span><span class="tag">React</span><span class="tag">HTML · CSS · JS</span><span class="tag">Java</span></div></div>
+    <div class="card"><h3><i></i>Container · AI</h3><p class="lv">교육 · 프로젝트 경험</p><div class="tags">
+      <span class="tag t">Docker</span><span class="tag t">Kubernetes</span><span class="tag">Terraform</span><span class="tag">CI/CD</span><span class="tag">RAG · LlamaIndex</span><span class="tag">Gemini API</span><span class="tag">데이터분석 · ML</span></div></div>
+  </div>
+</div></section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects"><div class="wrap">
+  <div class="eyebrow">Projects</div>
+  <h2 class="h">대표 프로젝트</h2>
+  <p class="sec-sub">카드를 누르면 배경 · 설계 · 구현 · 검증 · 회고를 담은 상세 페이지로 이동합니다.</p>
+  <div class="plist" id="plist"></div>
+</div></section>
+
+<!-- EXPERIENCE -->
+<section class="sec alt" id="experience"><div class="wrap">
+  <div class="eyebrow">Experience &amp; Education</div>
+  <h2 class="h">경험 · 교육 · 자격</h2>
+  <div class="tl">
+    <div class="tli">
+      <div class="when"><b>TRAINING</b>2026<br>768시간 이상</div>
+      <div><h3>KDT 멀티클라우드(AWS·Azure·GCP·NCP) 엔지니어 부트캠프</h3>
+        <div class="role">베스핀글로벌 · K-Digital Training · 교육생</div>
+        <ul>
+          <li>Fundamental — 네트워크, Linux·Windows 서버, DBA를 위한 데이터베이스 운영</li>
+          <li>Cloud — AWS·Azure·GCP(현직자 강의)·NCP 실습과 서비스 비교 정리</li>
+          <li>Project — Azure 3-tier 중간 프로젝트에서 WAS + DB 파트 담당</li>
+          <li>Container — MSA 애플리케이션을 Docker 이미지로 만들어 관리형 Kubernetes에 Deployment·Service로 배포하고, kubectl로 Pod 상태·로그를 보며 배포 실패 원인 해결</li>
+        </ul>
+        <div class="media"><img src="img/boot-curriculum.jpg" alt="교육 커리큘럼" loading="lazy"><img src="img/boot-monitoring.jpg" alt="모니터링 설계" loading="lazy"><img src="img/boot-loadtest.jpg" alt="부하 테스트 대시보드" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="tli">
+      <div class="when"><b>AWARD</b>2025</div>
+      <div><h3>2025 빅데이터 경진대회 우수상</h3>
+        <div class="role">팀 수상</div>
+        <ul>
+          <li>서비스의 핵심 가치 세 가지로 발표 흐름을 구성하고, 시연 시나리오를 여러 번 리허설</li>
+          <li>오류에 대비해 대체 화면을 준비하고, 심사 질문은 파트별로 나눠 답변</li>
+          <li>좋은 기술도 상대가 이해할 수 있게 전달해야 가치가 생긴다는 것을 배움</li>
+        </ul>
+        <div class="media two"><img src="img/award.jpg" alt="시상식" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="tli">
+      <div class="when"><b>CERTIFICATE</b>Microsoft</div>
+      <div><h3>Microsoft Azure Fundamentals (AZ-900)</h3>
+        <div class="role">클라우드 개념 · Azure 아키텍처와 서비스 · 관리와 거버넌스</div>
+        <ul>
+          <li>3-tier 프로젝트 전에 핵심 서비스와 개념을 체계적으로 정리하기 위해 취득</li>
+          <li>프로젝트에서 역할 기반 권한(Contributor) 분리, Key Vault, 비용 비교에 바로 활용</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tli">
+      <div class="when"><b>TRAINING</b>2022 · 2025</div>
+      <div><h3>우송비트 단기 · 고급과정</h3>
+        <div class="role">우송대학교 × 비트교육센터 · 단기 6학점, 고급 17학점, 고급프로젝트 3학점</div>
+        <ul>
+          <li>단기과정(2022) — 프로그래밍 기초와 객체지향 개념 정리</li>
+          <li>고급과정(2025) — API · .NET · Android · Java 응용, 언어별 공통점과 차이 정리</li>
+          <li>고급프로젝트 — 3개월 AI 팀 프로젝트 ArkBlock에서 웹 클라이언트 개발·연동 담당</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tli">
+      <div class="when"><b>EDUCATION</b>2021 — 현재</div>
+      <div><h3>우송대학교 IT융합학부 컴퓨터정보·보안전공</h3>
+        <div class="role">4학년 · 121학점 취득</div>
+        <ul>
+          <li>데이터 · DB — 데이터베이스, 데이타분석, 데이터사이언스이해</li>
+          <li>클라우드 · 인프라 — 클라우드시스템, 컴퓨터네트워크, 운영체제실습</li>
+          <li>2021 북경이공대 하계연수</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact"><div class="wrap">
+  <div class="contact">
+    <div><h2>데이터가 멈추지 않도록,<br>고객 곁에서 먼저 움직이겠습니다.</h2><p>강한솔 · Database Engineer · ganghansol5@gmail.com</p></div>
+    <a class="btn" href="mailto:ganghansol5@gmail.com">이메일 보내기 ✉</a>
+  </div>
+</div></section>
+</main>
+<main id="project" hidden></main>
+<footer>© 2026 강한솔 · Database Engineer Portfolio</footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
