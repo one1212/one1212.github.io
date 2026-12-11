@@ -191,9 +191,9 @@ figure.f.dark .fr{background:#11161d;border-color:#11161d}
 figure.f figcaption{text-align:center;font-size:13.5px;color:var(--sub);margin-top:10px}
 figure.f figcaption b{color:var(--teal2)}
 .fg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
-.fg figure.f{margin:0}
+.fg figure.f{margin:0;display:flex;flex-direction:column}
 .fg.three{grid-template-columns:1fr 1fr 1fr}
-.fg .fr{height:100%;display:flex;align-items:center}
+.fg .fr{flex:1;display:flex;align-items:center;justify-content:center}
 .steps{display:flex;flex-direction:column;gap:14px;margin:20px 0}
 .step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
 .step>i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--teal-soft);color:var(--teal2);font-weight:800;display:grid;place-items:center;border:1.5px solid #bfe2dc}
